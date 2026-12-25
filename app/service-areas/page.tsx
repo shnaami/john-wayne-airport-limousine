@@ -25,6 +25,6 @@ export default function ServiceAreas(){
         <div className="directoryGroup"><p className="eyebrow">Los Angeles County</p><h2>Cities we serve in Los Angeles County</h2><div className="cityGrid">{la.map(r=><Link key={r.slug} href={`/routes/${r.slug}`}>{r.city}<ArrowRight size={14}/></Link>)}</div></div>
       </section>
     </main>
-    <footer><div className="shell credits">John Wayne Airport Limousine · SNA private airport transportation · {PHONE_DISPLAY}</div></footer>
+    <footer><div className="shell credits">John Wayne Airport Limousine · SNA private airport transportation · <a href={PHONE_HREF}>{PHONE_DISPLAY}</a> · <Link href="/contact">Contact</Link></div></footer>
   </>;
 }
