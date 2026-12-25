@@ -45,6 +45,7 @@ export default function MobileMenu() {
               <Link href="/#routes" onClick={close}>Popular Routes</Link>
               <Link href="/service-areas" onClick={close}>All Cities</Link>
               <Link href="/#why" onClick={close}>Why Us</Link>
+              <Link href="/contact" onClick={close}>Contact</Link>
             </nav>
 
             <div className="mobileMenuCities">
