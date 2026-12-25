@@ -40,6 +40,17 @@ export function middleware(req:NextRequest){
   if(target) return redirectTo(target);
 
   const forwardedProto = req.headers.get("x-forwarded-proto");
+  // Render only the authenticated Vercel preview on its generated hosts for QA.
+  // Production host normalization and historical redirects remain unchanged.
+  const isPreviewHost = process.env.VERCEL_ENV === "preview" &&
+    req.nextUrl.hostname.endsWith(".vercel.app") &&
+    (req.nextUrl.hostname === process.env.VERCEL_URL ||
+     req.nextUrl.hostname === process.env.VERCEL_BRANCH_URL);
+  if(isPreviewHost && (!forwardedProto || forwardedProto === "https")){
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
   if(req.nextUrl.hostname !== CANONICAL_HOST || (forwardedProto && forwardedProto !== "https")){
     return redirectTo(pathname);
   }
