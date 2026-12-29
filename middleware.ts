@@ -24,6 +24,10 @@ export function middleware(req:NextRequest){
   }
 
   const legacyMap:Record<string,string> = {
+    "/contact-us":"/contact",
+    "/contact.html":"/contact",
+    "/contactus":"/contact",
+    "/get-in-touch":"/contact",
     "/index.html":"/",
     "/long-beach-airport-limousine.html":"/airport-transfers/sna-to-long-beach-airport",
     "/john-wayne-airport-limousine.html":"/",
